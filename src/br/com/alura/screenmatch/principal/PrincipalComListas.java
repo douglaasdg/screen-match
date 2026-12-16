@@ -5,6 +5,8 @@ import br.com.alura.screenmatch.modelos.Serie;
 import br.com.alura.screenmatch.modelos.Titulo;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class PrincipalComListas {
     static void main(String[] args) {
@@ -24,8 +26,27 @@ public class PrincipalComListas {
         lista.add(lost);
         for (Titulo item : lista) {
             System.out.println(item.getTitulo());
-            Filme filme = (Filme) item;
-            System.out.println("Classificação: " + filme.getClassificacao());
+            if (item instanceof Filme filme) {
+                System.out.println("Classificação: " + filme.getClassificacao());
+            }
         }
+
+        ArrayList<String> buscaPorArtista = new ArrayList<>();
+        buscaPorArtista.add("Adam Sandler");
+        buscaPorArtista.add("Paulo");
+        buscaPorArtista.add("Jacqueline");
+        buscaPorArtista.add("Bruno");
+        buscaPorArtista.add("Rodrigo Turini");
+        buscaPorArtista.add("Albert Einstein");
+        System.out.println("Lista de artistas: " + buscaPorArtista);
+
+        Collections.sort(buscaPorArtista);
+        System.out.println("Lista de artistas ordenada: " + buscaPorArtista);
+
+        Collections.sort(lista);
+        System.out.println("Lista de títulos ordenada: " + lista);
+
+        lista.sort(Comparator.comparing(Titulo::getAnoDeLancamento));
+        System.out.println("Lista de títulos ordenados por ano: " + lista);
     }
 }
